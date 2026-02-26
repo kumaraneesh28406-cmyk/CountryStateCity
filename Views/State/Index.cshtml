@@ -1,0 +1,31 @@
+﻿@model IEnumerable<Cnt_state_city_1523.Models.State>
+
+<h2>State List</h2>
+
+<a asp-action="Create" class="btn btn-success mb-3">
+    + Add State
+</a>
+
+<div class="container rounded border p-2 m-2">
+    <table id="tblData" class="table table-bordered table-striped table-active">
+    <thead>
+        <tr>
+            <th>State Name</th>
+            <th>Country Name</th>
+        </tr>
+    </thead>
+    @* <tbody> *@
+    @*     @foreach (var item in Model) *@
+    @*     { *@
+    @*         <tr> *@
+    @*             <td>@item.Name</td> *@
+    @*             <td>@item.Country?.Name</td> *@
+    @*         </tr> *@
+    @*     } *@
+    @* </tbody> *@
+</table>
+</div>
+@section Scripts
+{
+    <script src="~/js/State.js"></script>
+}

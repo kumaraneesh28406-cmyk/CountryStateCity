@@ -1,0 +1,94 @@
+﻿@* @model Cnt_state_city.Models.State
+
+<h2>Create State</h2>
+
+<form id="frmState">
+    <div class="mb-3">
+        <label>Country</label>
+        <select id="ddlCountry" name="CountryId" class="form-control">
+            <option value="">Select Country</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>State Name</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+</form>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+
+            $.get("/Country/GetAll", function (data) {
+                $("#ddlCountry").empty().append('<option value="">Select Country</option>');
+                $.each(data, function (i, v) {
+                    $("#ddlCountry").append(
+                        `<option value="${v.id}">${v.name}</option>`
+                    );
+                });
+            });
+
+            $("#frmState").submit(function (e) {
+                e.preventDefault();
+
+                $.ajax({
+                    url: '/State/Create',
+                    type: 'POST',
+                    data: {
+                        Name: $("#Name").val(),
+                        CountryId: $("#ddlCountry").val()
+                    },
+                    success: function () {
+                        window.location.href = '/State/Index';
+                    }
+                });
+            });
+        });
+    </script>
+}
+ *@
+
+
+                @model Cnt_state_city_1523.Models.State
+
+<h2>Create State</h2>
+
+<form asp-action="Create" method="post">
+
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label>Country Name</label>
+        <select id="ddlCountry" name="CountryId" class="form-control">
+            <option value="">Select Country</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>State Name</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+</form>
+
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+
+            $.get("/Country/GetAll", function (response) {
+                $.each(response.data, function (i, v) {
+                    $("#ddlCountry").append(
+                        `<option value="${v.id}">${v.name}</option>`
+                    );
+                });
+            });
+
+        });
+    </script>
+}

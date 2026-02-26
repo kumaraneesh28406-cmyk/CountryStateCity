@@ -1,0 +1,99 @@
+﻿@model Cnt_state_city_1523.Models.City
+
+<h2>Create City</h2>
+
+<form id="frmCity">
+    @Html.AntiForgeryToken()
+
+    <!-- Country -->
+    <div class="mb-3">
+        <label>Country</label>
+        <select id="ddlCountry" class="form-control">
+            <option value="">Select Country</option>
+        </select>
+    </div>
+
+    <!-- State -->
+    <div class="mb-3">
+        <label>State</label>
+        <select id="ddlState" name="StateId" class="form-control">
+            <option value="">Select State</option>
+        </select>
+    </div>
+
+    <!-- City -->
+    <div class="mb-3">
+        <label>City Name</label>
+        <input asp-for="Name" class="form-control" />
+          <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function () {
+
+            // Load Country
+             $.get("/Country/GetAll", function (response) {
+                $.each(response.data, function (i, v) {
+                    $("#ddlCountry").append(
+                        `<option value="${v.id}">${v.name}</option>`
+                    );
+                });
+            });
+
+            // Country → State
+                    // Country → State
+        $("#ddlCountry").change(function () {
+
+            var countryId = $(this).val();
+
+            $("#ddlState").empty()
+                .append('<option value="">-- Select State --</option>');
+
+            if (countryId === "") return;
+
+            $.get("/State/GetAll", { countryId: countryId }, function (data) {
+
+                $.each(data, function (i, v) {
+                    $("#ddlState").append(
+                        `<option value="${v.id}">${v.name}</option>`
+                    );
+                });
+            });
+        });
+
+
+            // Save City
+            $("#frmCity").submit(function (e) {
+                e.preventDefault();
+
+                var token = $('input[name="__RequestVerificationToken"]').val();
+
+                $.ajax({
+                    url: "/City/Create",
+                    type: "POST",
+                    data: {
+                        __RequestVerificationToken: token,
+                        Name: $("input[name='Name']").val(),
+                        StateId: $("#ddlState").val()
+                    },
+                    success: function (res) {
+                        if (res === "success") {
+                            window.location.href = "/City/Index";
+                        }
+                    }
+                });
+            });
+
+        });
+    </script>
+}
+
+
+  

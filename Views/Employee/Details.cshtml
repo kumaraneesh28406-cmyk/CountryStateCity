@@ -1,0 +1,45 @@
+﻿@model Cnt_state_city_1523.Models.Employee
+
+<h2>Employee Details</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Name</th>
+        <td>@Model.Name</td>
+    </tr>
+    <tr>
+        <th>Email</th>
+        <td>@Model.Email</td>
+    </tr>
+    <tr>
+        <th>Phone</th>
+        <td>@Model.PhoneNumber</td>
+    </tr>
+    <tr>
+        <th>Gender</th>
+        <td>@Model.Gender</td>
+    </tr>
+    <tr>
+        <th>Address</th>
+        <td>@Model.Address</td>
+    </tr>
+    <tr>
+        <th>Country</th>
+        <td>@Model.City?.State?.Country?.Name</td>
+    </tr>
+    <tr>
+        <th>State</th>
+        <td>@Model.City?.State?.Name</td>
+    </tr>
+    <tr>
+        <th>City</th>
+        <td>@Model.City?.Name</td>
+    </tr>
+    <tr>
+        <th>Subscribed</th>
+        <td>@(Model.Issubscribe ? "Yes" : "No")</td>
+    </tr>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Back</a>
+@* <a asp-action="Upsert" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a> *@

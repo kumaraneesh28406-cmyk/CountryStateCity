@@ -1,0 +1,72 @@
+﻿@model IEnumerable<Cnt_state_city_1523.Models.Employee>
+
+<h2 class="mb-3">Employee List</h2>
+
+<a asp-action="Upsert" class="btn btn-success mb-3">
+    + Add Employee
+</a>
+<div class="container rounded border p-2 m-2">
+    <table id="tblData" class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Address</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Gender</th>
+                <th>Subscribe</th>
+                <th>Country</th>
+                <th>State</th>
+                <th>City</th>
+                <th style="width:160px">Action</th>
+            </tr>
+        </thead>
+       @*  <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Name</td>
+                        <td>@item.Email</td>
+                        <td>@item.PhoneNumber</td>
+                        <td>@item.Gender</td>
+                        <td>
+                            @(item.Issubscribe ? "Yes" : "No")
+                        </td>
+                        <td>@item.City?.State?.Country?.Name</td>
+                        <td>@item.City?.State?.Name</td>
+                        <td>@item.City?.Name</td>
+                        <td>
+                            <a asp-action="Upsert" asp-route-id="@item.Id"
+                               class="btn btn-sm btn-warning">
+                                Edit
+                            </a>
+
+                            <a asp-action="Details" asp-route-id="@item.Id"
+                               class="btn btn-sm btn-primary">
+                                Details
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.Id"
+                               class="btn btn-sm btn-danger">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }s
+            }
+            else
+            {
+                <tr>
+                    <td colspan="9" class="text-center text-danger">
+                        No employee data found
+                    </td>
+                </tr>
+            }
+        </tbody> *@
+    </table>
+</div>
+@section Scripts
+{
+    <script src="~/js/Employee.js"></script>
+}

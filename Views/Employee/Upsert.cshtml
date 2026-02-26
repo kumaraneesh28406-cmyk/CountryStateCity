@@ -1,0 +1,141 @@
+﻿@model Cnt_state_city_1523.Models.Employee
+
+@{
+    ViewData["Title"] = " Upsert"  ;
+}
+
+<h2>@(Model.Id ! == 0 ? "Upsert Employee" : "Edit Employee")</h2>
+
+<form asp-action="Upsert" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label>Name</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Phone</label>
+        <input asp-for="PhoneNumber" class="form-control" />
+        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Address</label>
+        <textarea asp-for="Address" class="form-control"></textarea>
+        <span asp-validation-for="Address" class="text-danger"></span>
+    </div>
+
+    <!-- GENDER -->
+    <div class="form-group">
+        <label>Gender</label>
+        <select asp-for="Gender" class="form-control">
+            <option value="">-- Select Gender --</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+        <span asp-validation-for="Gender" class="text-danger"></span>
+    </div>
+
+    <!-- COUNTRY -->
+    <div class="form-group">
+        <label>Country</label>
+        <select asp-for="CountryId" class="form-control" id="CountryId">
+            <option value="">-- Select Country --</option>
+            @foreach (var c in ViewBag.CountryList)
+            {
+                <option value="@c.Id">@c.Name</option>
+            }
+        </select>
+        <span asp-validation-for="CountryId" class="text-danger"></span>
+    </div>
+
+    <!-- STATE -->
+    <div class="form-group">
+        <label>State</label>
+        <select asp-for="StateId" class="form-control" id="StateId">
+            <option value="">-- Select State --</option>
+        </select>
+        <span asp-validation-for="StateId" class="text-danger"></span>
+    </div>
+
+    <!-- CITY -->
+    <div class="form-group">
+        <label>City</label>
+        <select asp-for="CityId" class="form-control" id="CityId">
+            <option value="">-- Select City --</option>
+        </select>
+        <span asp-validation-for="CityId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>
+            <input asp-for="Issubscribe" /> Subscribe
+        </label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        $(document).ready(function () {
+
+            var countryId = "@Model.CountryId";
+            var stateId = "@Model.StateId";
+            var cityId = "@Model.CityId";
+
+            // Load states on country change
+            $("#CountryId").change(function () {
+                var cid = $(this).val();
+                $("#StateId").empty().append('<option>Loading...</option>');
+                $("#CityId").empty().append('<option value="">-- Select City --</option>');
+
+                $.getJSON('/Employee/LoadStateByCountryId', { countryId: cid }, function (data) {
+                    $("#StateId").empty().append('<option value="">-- Select State --</option>');
+                    $.each(data, function (i, item) {
+                        $("#StateId").append('<option value="' + item.id + '">' + item.name + '</option>');
+                    });
+                });
+            });
+
+            // Load cities on state change
+            $("#StateId").change(function () {
+                var sid = $(this).val();
+                $("#CityId").empty().append('<option>Loading...</option>');
+
+                $.getJSON('/Employee/LoadCityByStateId', { stateId: sid }, function (data) {
+                    $("#CityId").empty().append('<option value="">-- Select City --</option>');
+                    $.each(data, function (i, item) {
+                        $("#CityId").append('<option value="' + item.id + '">' + item.name + '</option>');
+                    });
+                });
+            });
+
+            // ===== EDIT MODE AUTO LOAD =====
+            if (countryId) {
+                $("#CountryId").val(countryId).trigger('change');
+
+                setTimeout(function () {
+                    $("#StateId").val(stateId).trigger('change');
+                }, 300);
+
+                setTimeout(function () {
+                    $("#CityId").val(cityId);
+                }, 600);
+            }
+        });
+    </script>
+}
